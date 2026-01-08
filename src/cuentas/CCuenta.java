@@ -1,74 +1,124 @@
 package cuentas;
+
+/** Clase que representa una cuenta bancaria simple.
+ * Permite consultar el saldo, ingresar y retirar dinero.
+ */
 public class CCuenta {
 
-
+    /** Nombre del titular de la cuenta. */
     private String nombre;
+
+    /** Identificador o número de cuenta. */
     private String cuenta;
+
+    /** Saldo en la cuenta. */
     private double saldo;
+
+    /** Tipo de interés asociado a la cuenta. */
     private double tipoInterés;
 
-    public CCuenta()
-    {
+    /** Constructor vacío. */
+    public CCuenta() {
     }
 
-    public CCuenta(String nom, String cue, double sal, double tipo)
-    {
-        nombre =nom;
-        cuenta=cue;
-        saldo=sal;
-        tipoInterés=tipo;
+    /** Constructor con datos iniciales.
+     * @param nom nombre del titular
+     * @param cue identificador o número de cuenta
+     * @param sal saldo inicial
+     * @param tipo tipo de interés
+     */
+    public CCuenta(String nom, String cue, double sal, double tipo) {
+        nombre = nom;
+        cuenta = cue;
+        saldo = sal;
+        tipoInterés = tipo;
     }
 
-    public double estado()
-    {
+    /** Devuelve el saldo actual de la cuenta.
+     * @return saldo actual
+     */
+    public double estado() {
         return saldo;
     }
 
-    public void ingresar(double cantidad) throws Exception
-    {
-        if (cantidad<0)
+    /** Ingresa una cantidad en la cuenta.
+     * @param cantidad cantidad a ingresar
+     * @throws Exception si la cantidad es negativa
+     */
+    public void ingresar(double cantidad) throws Exception {
+        if (cantidad < 0) {
             throw new Exception("No se puede ingresar una cantidad negativa");
+        }
         saldo = saldo + cantidad;
     }
 
-    public void retirar(double cantidad) throws Exception
-    {
-        if (cantidad <= 0)
-            throw new Exception ("No se puede retirar una cantidad negativa");
-        if (estado()< cantidad)
-            throw new Exception ("No se hay suficiente saldo");
+    /** Retira una cantidad de la cuenta.
+     * @param cantidad cantidad a retirar
+     * @throws Exception si la cantidad es negativa o cero, o si no hay saldo suficiente
+     */
+    public void retirar(double cantidad) throws Exception {
+        if (cantidad <= 0) {
+            throw new Exception("No se puede retirar una cantidad negativa");
+        }
+        if (estado() < cantidad) {
+            throw new Exception("No se hay suficiente saldo");
+        }
         saldo = saldo - cantidad;
     }
 
-	public String getNombre() {
-		return nombre;
-	}
+    /** Devuelve el nombre del titular.
+     * @return nombre del titular
+     */
+    public String getNombre() {
+        return nombre;
+    }
 
-	public void setNombre(String nombre) {
-		this.nombre = nombre;
-	}
+    /** Establece el nombre del titular.
+     * @param nombre nombre del titular
+     */
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
 
-	public String getCuenta() {
-		return cuenta;
-	}
+    /** Devuelve el número o identificador de cuenta.
+     * @return número de cuenta
+     */
+    public String getCuenta() {
+        return cuenta;
+    }
 
-	public void setCuenta(String cuenta) {
-		this.cuenta = cuenta;
-	}
+    /** Establece el número de cuenta.
+     * @param cuenta número de cuenta
+     */
+    public void setCuenta(String cuenta) {
+        this.cuenta = cuenta;
+    }
 
-	public double getSaldo() {
-		return saldo;
-	}
+    /** Devuelve el saldo actual.
+     * @return saldo
+     */
+    public double getSaldo() {
+        return saldo;
+    }
 
-	public void setSaldo(double saldo) {
-		this.saldo = saldo;
-	}
+    /** Establece el saldo.
+     * @param saldo saldo a establecer
+     */
+    public void setSaldo(double saldo) {
+        this.saldo = saldo;
+    }
 
-	public double getTipoInterés() {
-		return tipoInterés;
-	}
+    /** Devuelve el tipo de interés.
+     * @return tipo de interés
+     */
+    public double getTipoInterés() {
+        return tipoInterés;
+    }
 
-	public void setTipoInterés(double tipoInterés) {
-		this.tipoInterés = tipoInterés;
-	}
+    /** Establece el tipo de interés.
+     * @param tipoInterés tipo de interés
+     */
+    public void setTipoInterés(double tipoInterés) {
+        this.tipoInterés = tipoInterés;
+    }
 }
